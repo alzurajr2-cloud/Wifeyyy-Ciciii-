@@ -494,23 +494,29 @@ updateProgress();
 
 // COUNTDOWN
 function updateCountdown() {
-    const target = new Date('December 31, 2027 23:59:59').getTime();
-    const now = new Date().getTime();
+    const target = new Date('2027-12-31T23:59:59+07:00').getTime();
+    const now = Date.now();
     const distance = target - now;
 
-    if (distance <= 0) return;
+    if (distance <= 0) {
+        document.getElementById('days').textContent = '000';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+    }
 
     document.getElementById('days').textContent =
-        Math.floor(distance / (1000 * 60 * 60 * 24));
+        String(Math.floor(distance / 86400000)).padStart(3, '0');
 
     document.getElementById('hours').textContent =
-        Math.floor((distance / (1000 * 60 * 60)) % 24);
+        String(Math.floor(distance / 3600000) % 24).padStart(2, '0');
 
     document.getElementById('minutes').textContent =
-        Math.floor((distance / (1000 * 60)) % 60);
+        String(Math.floor(distance / 60000) % 60).padStart(2, '0');
 
     document.getElementById('seconds').textContent =
-        Math.floor((distance / 1000) % 60);
+        String(Math.floor(distance / 1000) % 60).padStart(2, '0');
 }
 
 updateCountdown();
